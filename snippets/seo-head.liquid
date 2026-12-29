@@ -4,14 +4,19 @@
   `<head>`, so every layout of a theme, and every theme built on this one, says the same.
 {%- endcomment -%}
 {%- comment -%}
-  The seller's SEO fields from the dashboard: the store's on every page, a product's own
-  on its page. An empty title falls back to the product or store name. A product without an
+  The seller's SEO fields from the dashboard: a product's own on its page, the store's on
+  every other. A page the theme adds through its routes shows that route's title and
+  description. An empty title falls back to the product or store name. A product without an
   SEO description is described by the start of its own text, without Markdown and cut to
   the 160 characters a search engine shows, so its page does not share the store's
   description with every other product; a product with no text either takes the store's.
 {%- endcomment -%}
 {%- assign page_title = store.seoTitle | default: store.name -%}
 {%- assign page_description = store.seoDescription | default: store.name -%}
+{%- if page -%}
+  {%- assign page_title = page.title | default: page_title -%}
+  {%- assign page_description = page.description | default: page_description -%}
+{%- endif -%}
 {%- if product -%}
   {%- assign page_title = product.seo.title | default: product.name -%}
   {%- assign product_text = product.description | markdown | strip_html | squish | truncate: 160 -%}
@@ -24,26 +29,13 @@
   Wappalyzer and BuiltWith. It names no version.
 {%- endcomment %}
 <meta name="generator" content="Novinzo">
-<meta property="og:site_name" content="{{ store.name }}">
-<meta property="og:title" content="{{ page_title }}">
-<meta property="og:description" content="{{ page_description }}">
-<meta property="og:type" content="{% if product %}product{% else %}website{% endif %}">
 {%- comment -%}
-  The card a link unfurls into, in Discord, Slack or X: a product page shows the product's
-  first image large, any other page the store's logo as a thumbnail. Both URLs are absolute,
-  which link previews require. Previews draw no SVG, so an SVG logo is left out.
+  The page's canonical link, the card a link to it unfurls into (Open Graph and Twitter tags,
+  with the product's first image or the store's logo), and on the home and product pages the
+  link to the page's Discord embed. The storefront writes them, as only it knows the address
+  the store is reached at.
 {%- endcomment %}
-{%- if product.images.size > 0 %}
-<meta property="og:image" content="{{ product.images.first.url }}">
-<meta property="og:image:alt" content="{{ product.images.first.altText | default: product.name }}">
-<meta name="twitter:card" content="summary_large_image">
-{%- elsif store.logoImageUrl %}
-  {%- unless store.logoImageUrl contains '.svg' %}
-<meta property="og:image" content="{{ store.logoImageUrl }}">
-<meta property="og:image:alt" content="{{ store.name }}">
-<meta name="twitter:card" content="summary">
-  {%- endunless %}
-{%- endif %}
+{% seo_head %}
 {%- if product.variants.size > 0 %}
 {%- comment -%}
   The product as schema.org data, which search engines show as a rich result: its name, its
