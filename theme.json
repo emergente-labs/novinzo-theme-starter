@@ -3,10 +3,10 @@
   "description": "A clean, minimal starter theme for Novinzo storefronts. Perfect for customization.",
   "author": "Novinzo",
   "tags": ["minimal", "starter", "clean"],
-  "version": "1.5.7",
-  "changelog": "The order page offers swaps and returns of shipped items when the store has the physical goods plugin and takes them",
+  "version": "1.5.9",
+  "changelog": "A long word in a product's name breaks onto the next line on a phone, where it widened the page",
   "status": "published",
-  "extends": "starter@1.5.7",
+  "extends": "starter@1.5.9",
   "settings": [
     {
       "id": "accent_color",
